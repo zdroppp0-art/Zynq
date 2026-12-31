@@ -2,7 +2,7 @@
 
 Android finance app built with Kotlin.
 
-Features
+## Features
 
 - Income and expense tracking
 - Transaction history
@@ -11,29 +11,28 @@ Features
 - Reminders
 - Data backup
 
-Tech Stack
+## Tech Stack
 
 - Kotlin
 - Android SDK
 - Gradle
-- Jetpack Compose
 
-Build
+## Build
 
-Open the project in Android Studio and run:
+Clone the repository:
 
-./gradlew assembleDebug
+    git clone https://github.com/zdroppp0-art/Zynq.git
 
-APK output:
+Open the project in Android Studio and build the APK:
 
-app/build/outputs/apk/debug/
+    ./gradlew assembleDebug
 
-Requirements
+## Requirements
 
-- JDK 17 (if compatible with the project configuration)
+- Android Studio
+- JDK 17
 - Android SDK
-- Gradle
 
-License
+## License
 
-MIT
+This project is licensed under the MIT License.
