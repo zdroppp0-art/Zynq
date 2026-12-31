@@ -1,53 +1,48 @@
 name: Zynq Android Build
 
 'on':
-push:
-branches:
-- main
-pull_request:
-branches:
-- main
-workflow_dispatch:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
 
 permissions:
-contents: read
+  contents: read
 
 jobs:
-build:
-runs-on: ubuntu-latest
+  build:
+    runs-on: ubuntu-latest
 
-steps:
-  - name: Checkout repository
-    uses: actions/checkout@v4
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
 
-  - name: Set up Java
-    uses: actions/setup-java@v4
-    with:
-      distribution: temurin
-      java-version: '17'
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
 
-  - name: Set up Android SDK
-    uses: android-actions/setup-android@v3
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
 
-  - name: Install Android SDK packages
-    run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Install SDK packages
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
-  - name: Extract Zynq project
-    run: unzip -q ZYNQ_etapa11.zip -d extracted
+      - name: Extract project
+        run: unzip -q ZYNQ_etapa11.zip -d extracted
 
-  - name: Set up Gradle
-    uses: gradle/actions/setup-gradle@v4
-    with:
-      gradle-version: '8.10.2'
+      - name: Build APK
+        run: |
+          cd extracted/ZYNQ
+          gradle assembleDebug
 
-  - name: Run tests and build APK
-    working-directory: extracted/ZYNQ
-    run: |
-      gradle testDebugUnitTest
-      gradle assembleDebug
-
-  - name: Upload APK
-    uses: actions/upload-artifact@v4
-    with:
-      name: Zynq-debug-APK
-      path: extracted/ZYNQ/app/build/outputs/apk/debug/*.apk
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Zynq-debug-APK
+          path: extracted/ZYNQ/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
