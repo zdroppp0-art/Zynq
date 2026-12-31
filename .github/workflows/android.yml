@@ -1,10 +1,12 @@
-name: Android Build
+name: Zynq Android Build
 
-on:
+'on':
 push:
-branches: [main]
+branches:
+- main
 pull_request:
-branches: [main]
+branches:
+- main
 workflow_dispatch:
 
 permissions:
@@ -18,7 +20,7 @@ steps:
   - name: Checkout repository
     uses: actions/checkout@v4
 
-  - name: Set up JDK 17
+  - name: Set up Java
     uses: actions/setup-java@v4
     with:
       distribution: temurin
@@ -27,22 +29,25 @@ steps:
   - name: Set up Android SDK
     uses: android-actions/setup-android@v3
 
-  - name: Extract project ZIP
-    run: |
-      unzip -o ZYNQ_etapa11.zip -d extracted
-      echo "PROJECT_DIR=extracted" >> $GITHUB_ENV
+  - name: Install Android SDK packages
+    run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+  - name: Extract Zynq project
+    run: unzip -q ZYNQ_etapa11.zip -d extracted
 
   - name: Set up Gradle
     uses: gradle/actions/setup-gradle@v4
+    with:
+      gradle-version: '8.10.2'
 
-  - name: Build APK
+  - name: Run tests and build APK
+    working-directory: extracted/ZYNQ
     run: |
-      cd extracted
-      chmod +x gradlew
-      ./gradlew assembleDebug
+      gradle testDebugUnitTest
+      gradle assembleDebug
 
   - name: Upload APK
     uses: actions/upload-artifact@v4
     with:
       name: Zynq-debug-APK
-      path: extracted/**/build/outputs/apk/debug/*.apk
+      path: extracted/ZYNQ/app/build/outputs/apk/debug/*.apk
