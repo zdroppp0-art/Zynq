@@ -1,111 +1,90 @@
-<div align="center">Zynq
 
-Controlá tus finanzas. Entendé tus movimientos.
+# Zynq
 
-""Stars" (https://img.shields.io/github/stars/zdroppp0-art/Zynq?style=for-the-badge&logo=github&label=Stars)" (https://github.com/zdroppp0-art/Zynq/stargazers)
-""Forks" (https://img.shields.io/github/forks/zdroppp0-art/Zynq?style=for-the-badge&logo=git&label=Forks)" (https://github.com/zdroppp0-art/Zynq/network/members)
-""Issues" (https://img.shields.io/github/issues/zdroppp0-art/Zynq?style=for-the-badge&logo=github&label=Issues)" (https://github.com/zdroppp0-art/Zynq/issues)
-""License" (https://img.shields.io/badge/License-MIT-2563EB?style=for-the-badge)" (LICENSE)
-""Build" (https://img.shields.io/github/actions/workflow/status/zdroppp0-art/Zynq/android.yml?style=for-the-badge&logo=githubactions&label=Build)" (https://github.com/zdroppp0-art/Zynq/actions/workflows/android.yml)
+**Personal finance for Android.**
 
-<img src="https://github-readme-stats.vercel.app/api/pin/?username=zdroppp0-art&repo=Zynq&show_owner=true&theme=transparent&hide_border=true" alt="Zynq repository card" width="420">"Explorar el proyecto" (#-sobre-zynq) · "Compilar" (#-compilar) · "Descargar" (#-descargar) · "Licencia" (LICENSE)
-
-</div>---
-
-Contenido
-
-- "Sobre Zynq" (#-sobre-zynq)
-- "Funciones" (#-funciones)
-- "Tecnologías" (#-tecnologías)
-- "Descargar" (#-descargar)
-- "Compilar" (#-compilar)
-- "Estado del proyecto" (#-estado-del-proyecto)
-- "Contribuir" (#-contribuir)
-- "Licencia" (#-licencia)
+[![Stars](https://img.shields.io/github/stars/zdroppp0-art/Zynq?style=flat-square)](https://github.com/zdroppp0-art/Zynq/stargazers)
+[![Forks](https://img.shields.io/github/forks/zdroppp0-art/Zynq?style=flat-square)](https://github.com/zdroppp0-art/Zynq/network/members)
+[![Issues](https://img.shields.io/github/issues/zdroppp0-art/Zynq?style=flat-square)](https://github.com/zdroppp0-art/Zynq/issues)
+[![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
+[![Build](https://img.shields.io/github/actions/workflow/status/zdroppp0-art/Zynq/android.yml?branch=main&style=flat-square)](https://github.com/zdroppp0-art/Zynq/actions/workflows/android.yml)
 
 ---
 
-💳 Sobre Zynq
+## About
 
-Zynq es una aplicación de finanzas personales para Android, desarrollada con Kotlin. Está pensada para ayudarte a registrar tus ingresos y gastos, revisar tus movimientos y tener una visión más clara de tu actividad financiera.
+Zynq is an Android personal finance app built with Kotlin. It helps you record income and expenses, review transactions, and keep your financial activity organized.
 
-✨ Funciones
+## Features
 
-- Ingresos y gastos: registrá los movimientos de tu dinero.
-- Historial: consultá tus transacciones.
-- Resumen financiero: revisá tus movimientos de forma organizada.
-- Calendario: visualizá la actividad por fecha.
-- Recordatorios: organizá avisos relacionados con tus finanzas.
-- Copias de seguridad: contá con una opción para respaldar tus datos.
+- Income and expense tracking
+- Transaction history
+- Financial summaries
+- Calendar
+- Reminders
+- Data backup
 
-🧩 Tecnologías
+## Tech stack
 
-Tecnología| Uso
-Kotlin| Lenguaje principal
-Android SDK| Desarrollo para Android
-Gradle| Sistema de compilación
+- **Kotlin** — primary language
+- **Android SDK** — Android platform
+- **Gradle** — build system
 
-📥 Descargar
+## Build from source
 
-Por el momento, el proyecto se distribuye desde el código fuente. Podés consultar las compilaciones disponibles en:
-
-""GitHub Actions" (https://img.shields.io/badge/Ver_compilaciones-GitHub_Actions-181717?style=for-the-badge&logo=github)" (https://github.com/zdroppp0-art/Zynq/actions)
-
-Cuando haya una versión estable publicada, se podrá encontrar en "Releases" (https://github.com/zdroppp0-art/Zynq/releases).
-
-🛠️ Compilar
-
-Requisitos
+### Requirements
 
 - Android Studio
 - JDK 17
 - Android SDK (API 35)
-- Gradle instalado
+- Gradle
 
-Pasos
+### Steps
 
-1. Cloná el repositorio:
-   
+1. Clone the repository:
+
+   ```bash
    git clone https://github.com/zdroppp0-art/Zynq.git
-cd Zynq
+   cd Zynq
+   ```
 
-2. Extraé el proyecto Android incluido:
-   
+2. Extract the Android project:
+
+   ```bash
    unzip ZYNQ_etapa11.zip -d extracted
+   ```
 
-3. Entrá a la carpeta del proyecto:
-   
+3. Open the project directory:
+
+   ```bash
    cd extracted/ZYNQ
+   ```
 
-4. Compilá la versión de prueba:
-   
+4. Build the debug APK:
+
+   ```bash
    gradle assembleDebug
+   ```
 
-El APK de depuración se genera en:
+The APK will be generated in:
 
+```text
 app/build/outputs/apk/debug/
+```
 
-🚧 Estado del proyecto
+## Downloads
 
-Zynq está en desarrollo. Algunas partes pueden cambiar entre versiones y las compilaciones de prueba no deben considerarse versiones estables.
+There is no stable release published yet. Check [GitHub Actions](https://github.com/zdroppp0-art/Zynq/actions) for available build artifacts and [Releases](https://github.com/zdroppp0-art/Zynq/releases) for published versions.
 
-🤝 Contribuir
+## Project status
 
-¿Encontraste un error o tenés una propuesta?
+Zynq is currently in development. Features and implementation may change between updates.
 
-- "Abrí un Issue" (https://github.com/zdroppp0-art/Zynq/issues) para reportar problemas o sugerir mejoras.
-- "Creá un Pull Request" (https://github.com/zdroppp0-art/Zynq/pulls) para proponer cambios.
+## Contributing
 
-Toda contribución útil es bienvenida.
+- [Open an issue](https://github.com/zdroppp0-art/Zynq/issues)
+- [Submit a pull request](https://github.com/zdroppp0-art/Zynq/pulls)
 
-📄 Licencia
+## License
 
-Zynq se distribuye bajo la licencia MIT.
-
-Leé el texto completo acá: "LICENSE" (LICENSE).
-
----
-
-<div align="center">Hecho con Kotlin · "GitHub" (https://github.com/zdroppp0-art/Zynq)
-
-</div>
+Zynq is licensed under the [MIT License](LICENSE).
