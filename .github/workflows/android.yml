@@ -43,12 +43,13 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-
-      - name: Extract project
+          
+          - name: Extract project
         run: |
-          unzip -q ZYNQ_etapa11.zip -d extracted
-          test -f extracted/ZYNQ/settings.gradle || test -f extracted/ZYNQ/settings.gradle.kts
-
+          echo "Archivos del repositorio:"
+          ls -lah
+          echo "Buscando ZIP:"
+          find . -type f -iname "*.zip"
       - name: Build APK
         working-directory: extracted/ZYNQ
         run: gradle --no-daemon assembleDebug --stacktrace
