@@ -1,13 +1,14 @@
-
 name: Zynq Android Build
 
 on:
   push:
     branches:
       - main
+
   pull_request:
     branches:
       - main
+
   workflow_dispatch:
 
 permissions:
@@ -15,23 +16,27 @@ permissions:
 
 jobs:
   build:
-    name: Build Android APK
+    name: Build Zynq APK
     runs-on: ubuntu-latest
     timeout-minutes: 45
 
     steps:
+      # 1. Descargar el repositorio
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      # 2. Configurar Java
       - name: Setup Java 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
+      # 3. Configurar Android SDK
       - name: Setup Android SDK
         uses: android-actions/setup-android@v4
 
+      # 4. Instalar herramientas Android
       - name: Install Android packages
         run: |
           sdkmanager --install \
@@ -39,25 +44,90 @@ jobs:
             "build-tools;35.0.0" \
             "platform-tools"
 
+      # 5. Configurar Gradle
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-          
-          - name: Extract project
-        run: |
-          echo "Archivos del repositorio:"
-          ls -lah
-          echo "Buscando ZIP:"
-          find . -type f -iname "*.zip"
-      - name: Build APK
-        working-directory: extracted/ZYNQ
-        run: gradle --no-daemon assembleDebug --stacktrace
 
-      - name: Upload APK
+      # 6. Extraer el proyecto
+      - name: Extract Zynq project
+        run: |
+          if [ ! -f "ZYNQ_etapa15.zip" ]; then
+            echo "::error::No se encontró ZYNQ_etapa15.zip"
+            exit 1
+          fi
+
+          mkdir -p extracted
+          unzip -q ZYNQ_etapa15.zip -d extracted
+
+          echo "Proyecto extraído:"
+          find extracted -maxdepth 4 -type f | head -100
+
+      # 7. Encontrar automáticamente la raíz de Gradle
+      - name: Locate Gradle project
+        shell: bash
+        run: |
+          SETTINGS=$(find extracted -type f \
+            \( -name settings.gradle -o -name settings.gradle.kts \) \
+            -print -quit)
+
+          if [ -z "$SETTINGS" ]; then
+            echo "::error::No se encontró settings.gradle"
+            exit 1
+          fi
+
+          PROJECT_DIR=$(dirname "$SETTINGS")
+
+          echo "Proyecto encontrado en: $PROJECT_DIR"
+          echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
+
+      # 8. Compilar APK
+      - name: Build debug APK
+        shell: bash
+        run: |
+          cd "$PROJECT_DIR"
+
+          if [ -f "./gradlew" ]; then
+            chmod +x ./gradlew
+            ./gradlew --no-daemon assembleDebug --stacktrace
+          else
+            gradle --no-daemon assembleDebug --stacktrace
+          fi
+
+      # 9. Preparar los APK sin comprimirlos manualmente
+      - name: Collect APK files
+        shell: bash
+        run: |
+          mkdir -p artifact-apk
+
+          COUNT=0
+
+          while IFS= read -r -d '' APK; do
+            COUNT=$((COUNT + 1))
+            cp "$APK" "artifact-apk/Zynq-$COUNT.apk"
+            echo "APK encontrado: $APK"
+          done < <(
+            find "$PROJECT_DIR" -type f \
+              -path "*/build/outputs/apk/debug/*.apk" \
+              -print0
+          )
+
+          if [ "$COUNT" -eq 0 ]; then
+            echo "::error::No se generó ningún APK"
+            exit 1
+          fi
+
+          echo "Se encontraron $COUNT APK(s)."
+
+          ls -lh artifact-apk/
+
+      # 10. Publicar APK como artefacto
+      - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Zynq-debug-APK
-          path: extracted/ZYNQ/app/build/outputs/apk/debug/*.apk
+          name: Zynq-APK
+          path: artifact-apk/*.apk
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 30
+          compression-level: 0
